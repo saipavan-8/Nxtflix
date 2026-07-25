@@ -1,0 +1,216 @@
+.nx-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.nx-login__brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 64px;
+  background: #090c14;
+  border-right: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.nx-login__poster-wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 14px;
+  transform: rotate(-6deg) scale(1.25);
+  opacity: 0.55;
+}
+
+.nx-login__poster-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.nx-login__poster-col img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nx-login__poster-col--down {
+  animation: nx-login-drift-down 70s linear infinite;
+}
+
+.nx-login__poster-col--up {
+  animation: nx-login-drift-up 70s linear infinite;
+}
+
+@keyframes nx-login-drift-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes nx-login-drift-up {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.nx-login__brand-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, rgba(9, 12, 20, 0.96) 0%, rgba(9, 12, 20, 0.86) 42%, rgba(9, 12, 20, 0.55) 100%),
+    radial-gradient(600px 400px at 20% 20%, rgba(242, 184, 75, 0.14), transparent 60%),
+    radial-gradient(500px 400px at 80% 80%, rgba(255, 107, 74, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+.nx-login__brand-content {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+}
+
+.nx-login__logo {
+  font-family: var(--font-display);
+  font-size: 44px;
+  letter-spacing: 3px;
+  margin: 0 0 28px;
+  color: var(--text);
+}
+
+.nx-login__logo span {
+  color: var(--gold);
+}
+
+.nx-login__tagline {
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.nx-login__form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.nx-login__form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-login__title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.5px;
+  margin: 0 0 24px;
+}
+
+.nx-login__error {
+  background: rgba(255, 107, 74, 0.12);
+  border: 1px solid rgba(255, 107, 74, 0.4);
+  color: #ffb3a1;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+}
+
+.nx-login__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.nx-login__input {
+  background: var(--bg-raised);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text);
+  font-size: 15px;
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  transition: border-color 0.15s ease;
+}
+
+.nx-login__input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: var(--focus-ring);
+}
+
+.nx-login__input::placeholder {
+  color: var(--text-faint);
+}
+
+.nx-login__submit {
+  margin-top: 8px;
+  background: var(--gold);
+  color: #1a1305;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.nx-login__submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.nx-login__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 860px) {
+  .nx-login {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-login__brand-panel {
+    padding: 48px 32px;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+    min-height: 260px;
+  }
+
+  .nx-login__poster-wall {
+    grid-template-columns: repeat(4, 1fr);
+    opacity: 0.4;
+  }
+
+  .nx-login__logo {
+    font-size: 34px;
+  }
+
+  .nx-login__tagline {
+    font-size: 20px;
+  }
+
+  .nx-login__form-panel {
+    padding: 32px 24px 56px;
+  }
+}
